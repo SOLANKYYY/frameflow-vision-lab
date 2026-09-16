@@ -1,28 +1,85 @@
-To make your GitHub repository look like a professional AIML engineer’s portfolio, your README should explain the "Why" and the "How," and the application code should be well-commented.
+# FrameFlow — Vision Pipeline Lab
 
-Here is the professional documentation and the final version of the application code.
+An interactive computer-vision pipeline simulator exploring frame skipping, asynchronous processing, worker latency, and scheduling trade-offs.
 
-1. Professional README Explanation
-Copy and paste this into your README.md file. It explains the project in terms of Real-World Application.
+**By Solanki Om Narendra · [SOLANKYYY](https://github.com/SOLANKYYY)**
 
-📄 Project Documentation: VisionEdge AI
-🎯 Project Purpose
-The goal of this application is to solve the high-latency problem in real-time facial analytics. Traditional ML models often cause "video stutter." This project utilizes asynchronous multi-threading to separate the video stream from the AI inference logic, ensuring a smooth user experience.
+[Original repository](https://github.com/SOLANKYYY/VisionEdge-Multimodal-Analytics-for-Smart-Classrooms) · [Dataset notes](DATASET.md) · [Deployment](DEPLOYMENT.md) · [Repository settings](REPOSITORY-DETAILS.md)
 
-🧠 How the Application Works
-The system follows a 4-step pipeline:
+## Explore the website
 
-Frame Capture: Accesses the webcam via OpenCV.
+Open `OPEN-FrameFlow.html` for the self-contained main page, or serve the complete website:
 
-Preprocessing: Scales the frame down by 50% to reduce the number of pixels the AI needs to scan (Optimization).
+```powershell
+python -m http.server 8000
+```
 
-Threaded Inference: A background thread sends the frame to the DeepFace model to predict the dominant emotion using a Convolutional Neural Network (CNN).
+Visit http://localhost:8000/docs/ . The exported model is bundled; Python training is not needed to view the site. No npm installation, API key, database or backend is required.
 
-Overlay Mapping: The results are mapped back to the original frame size and displayed.
+## What you can do
 
-🏢 Real-World Applications
-EdTech: Analyzing student engagement levels during online lectures.
+- A deterministic scheduling simulation, not a device benchmark. Tune the controls to see which requests are accepted.
+- Inspect dataset facts, evidence and limitations.
+- Follow the method from input to output.
+- Read the source snapshots and reproduce supported experiments.
 
-Customer Service: Measuring customer satisfaction at self-checkout kiosks.
+## Evidence and evaluation
 
-Healthcare: Non-verbal mood monitoring for patients with communication difficulties.
+No dataset benchmark is claimed. All timings are simulation assumptions, not measured device performance.
+
+New evaluations use scikit-learn 1.8.0. Full metrics and model conditions, where applicable, are recorded in `research/evaluation.json`. New runs are distinct from historical notebook outputs.
+
+## Tools and architecture
+
+Original: Python, OpenCV, DeepFace and threading. Showcase: a JavaScript scheduling simulation; no DeepFace runtime or camera access.
+
+Website: semantic HTML, responsive CSS, vanilla JavaScript and inline SVG. Inference and calculations run inside the browser. User inputs are not stored or uploaded by this code. The hosting provider may retain ordinary access logs.
+
+## Reproduce
+
+The site uses deterministic JavaScript calculations. No model installation or API key is required.
+
+Optional verification (Node.js required):
+
+```powershell
+node tests/test.cjs .
+```
+
+After editing HTML, CSS, JavaScript or model data, regenerate the one-file preview with `python scripts/build_standalone.py`.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `docs/` | Deployable website |
+| `docs/logic.js` | Pure calculation functions |
+| `docs/data.js` | Exported model/data or empty configuration |
+| `scripts/` | Reproduction and standalone-page builder |
+| `research/original/` | Original code/data snapshots |
+| `research/` | Provenance and evaluation notes |
+| `tests/` | Numeric parity and interaction checks |
+| `OPEN-FrameFlow.html` | Self-contained main-page preview |
+
+Original root-level code in your GitHub repository is preserved when this kit is copied over it. The supplied source snapshots are in `research/original/`. Run historical code only with its original dependencies; the showcase requirements cover the new exporters.
+
+## Interpretation and limitations
+
+### Are these measured FPS or latency results?
+
+No. All timing values are simulation inputs. The original repository contains no recorded latency measurements or benchmark dataset.
+
+### What does the original project contain?
+
+An OpenCV capture loop, a background thread and a pretrained DeepFace call. This showcase explains the scheduling architecture; it does not run facial analysis.
+
+### Why is there no engagement score?
+
+Facial expressions do not establish student engagement. This interface focuses on observable system behavior and makes no inferences about students or their emotions.
+
+## Deploy and present
+
+Deploy `docs` as a static site. Follow [DEPLOYMENT.md](DEPLOYMENT.md), then place the actual deployed URL in the GitHub About panel. Suggested repository name: `frameflow-vision-lab`. The name is a suggestion, not a completed rename.
+
+## Attribution and licensing
+
+Original project: SOLANKYYY. Existing code and dataset licenses, where present, continue to apply. This kit does not assign a new license to third-party data or imply that undocumented data is unrestricted. Review upstream provenance before redistributing data independently.
