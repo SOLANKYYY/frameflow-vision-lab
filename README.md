@@ -1,33 +1,30 @@
 # FrameFlow — Vision Pipeline Lab
 
-An interactive computer-vision pipeline simulator exploring frame skipping, asynchronous processing, worker latency, and scheduling trade-offs.
+FrameFlow shows what happens when a camera produces frames faster than a worker can process them. Adjust the capture rate, sampling interval and processing delay to see which frames are accepted and which arrive while the worker is busy.
 
 **By Solanki Om Narendra · [SOLANKYYY](https://github.com/SOLANKYYY)**
 
-[Original repository](https://github.com/SOLANKYYY/VisionEdge-Multimodal-Analytics-for-Smart-Classrooms) · [Dataset notes](DATASET.md) · [Deployment](DEPLOYMENT.md) · [Repository settings](REPOSITORY-DETAILS.md)
+**[Open FrameFlow and run the scheduling simulator](https://frameflow-vision-lab.vercel.app/)** · [Dataset notes](DATASET.md) · [Validation](VALIDATION.md) · [Source history](research/SOURCE.md)
 
-## Explore the website
+## Try the experiment
 
-Open `OPEN-FrameFlow.html` for the self-contained main page, or serve the complete website:
+1. Set the simulated camera to 30 frames per second and sample every tenth frame.
+2. Try a 100 ms processing time, then increase it to 400 ms.
+3. Compare accepted and dropped frames with the [scheduling tests](tests/test.cjs).
 
-```powershell
+## Run locally
+
+Open `OPEN-FrameFlow.html` for a self-contained version. To browse the full site, run the following command from the repository root and open [the local website](http://localhost:8000/docs/).
+
+```sh
 python -m http.server 8000
 ```
-
-Visit http://localhost:8000/docs/ . The exported model is bundled; Python training is not needed to view the site. No npm installation, API key, database or backend is required.
-
-## What you can do
-
-- A deterministic scheduling simulation, not a device benchmark. Tune the controls to see which requests are accepted.
-- Inspect dataset facts, evidence and limitations.
-- Follow the method from input to output.
-- Read the source snapshots and reproduce supported experiments.
 
 ## Evidence and evaluation
 
 No dataset benchmark is claimed. All timings are simulation assumptions, not measured device performance.
 
-New evaluations use scikit-learn 1.8.0. Full metrics and model conditions, where applicable, are recorded in `research/evaluation.json`. New runs are distinct from historical notebook outputs.
+The [browser tests](tests/test.cjs) check the calculation using known inputs and expected outputs.
 
 ## Tools and architecture
 
@@ -53,14 +50,14 @@ After editing HTML, CSS, JavaScript or model data, regenerate the one-file previ
 | --- | --- |
 | `docs/` | Deployable website |
 | `docs/logic.js` | Pure calculation functions |
-| `docs/data.js` | Exported model/data or empty configuration |
+| `docs/data.js` | Static configuration for the page |
 | `scripts/` | Reproduction and standalone-page builder |
 | `research/original/` | Original code/data snapshots |
 | `research/` | Provenance and evaluation notes |
 | `tests/` | Numeric parity and interaction checks |
 | `OPEN-FrameFlow.html` | Self-contained main-page preview |
 
-Original root-level code in your GitHub repository is preserved when this kit is copied over it. The supplied source snapshots are in `research/original/`. Run historical code only with its original dependencies; the showcase requirements cover the new exporters.
+The [original capture loop](main.py) provides the project context. The [browser logic](docs/logic.js) and [test cases](tests/test.cjs) contain the deterministic scheduling experiment.
 
 ## Interpretation and limitations
 
@@ -76,9 +73,9 @@ An OpenCV capture loop, a background thread and a pretrained DeepFace call. This
 
 Facial expressions do not establish student engagement. This interface focuses on observable system behavior and makes no inferences about students or their emotions.
 
-## Deploy and present
+## Hosting
 
-Deploy `docs` as a static site. Follow [DEPLOYMENT.md](DEPLOYMENT.md), then place the actual deployed URL in the GitHub About panel. Suggested repository name: `frameflow-vision-lab`. The name is a suggestion, not a completed rename.
+The hosted site serves the static files in [docs](docs/). The [deployment guide](DEPLOYMENT.md) explains how to publish your own copy.
 
 ## Attribution and licensing
 
