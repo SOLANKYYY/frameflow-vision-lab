@@ -1,4 +1,4 @@
-# FrameFlow — Vision Pipeline Lab
+# Video Frame Sampling and Scheduling
 
 FrameFlow shows what happens when a camera produces frames faster than a worker can process them. Adjust the capture rate, sampling interval and processing delay to see which frames are accepted and which arrive while the worker is busy.
 
