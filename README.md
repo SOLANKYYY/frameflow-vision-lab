@@ -1,10 +1,10 @@
 # Video Frame Sampling and Scheduling
 
-FrameFlow shows what happens when a camera produces frames faster than a worker can process them. Adjust the capture rate, sampling interval and processing delay to see which frames are accepted and which arrive while the worker is busy.
+The simulator shows what happens when a camera produces frames faster than a worker can process them. Adjust the capture rate, sampling interval and processing delay to see which frames are accepted and which arrive while the worker is busy.
 
 **By Solanki Om Narendra · [SOLANKYYY](https://github.com/SOLANKYYY)**
 
-**[Open FrameFlow and run the scheduling simulator](https://frameflow-vision-lab.vercel.app/)** · [Dataset notes](DATASET.md) · [Validation](VALIDATION.md) · [Source history](research/SOURCE.md)
+**[Open Frame Sampling and run the scheduling simulator](https://frameflow-vision-lab.vercel.app/)** · [Dataset notes](DATASET.md) · [Validation](VALIDATION.md) · [Source history](research/SOURCE.md)
 
 ## Try the experiment
 
@@ -14,7 +14,7 @@ FrameFlow shows what happens when a camera produces frames faster than a worker 
 
 ## Run locally
 
-Open `OPEN-FrameFlow.html` for a self-contained version. To browse the full site, run the following command from the repository root and open [the local website](http://localhost:8000/docs/).
+Open `OPEN-video-frame-sampling-and-scheduling.html` for a self-contained version. To browse the full site, run the following command from the repository root and open [the local website](http://localhost:8000/docs/).
 
 ```sh
 python -m http.server 8000
@@ -55,7 +55,7 @@ After editing HTML, CSS, JavaScript or model data, regenerate the one-file previ
 | `research/original/` | Original code/data snapshots |
 | `research/` | Provenance and evaluation notes |
 | `tests/` | Numeric parity and interaction checks |
-| `OPEN-FrameFlow.html` | Self-contained main-page preview |
+| `OPEN-video-frame-sampling-and-scheduling.html` | Self-contained main-page preview |
 
 The [original capture loop](main.py) provides the project context. The [browser logic](docs/logic.js) and [test cases](tests/test.cjs) contain the deterministic scheduling experiment.
 

@@ -1,5 +1,5 @@
 # Source snapshot
 
-https://github.com/SOLANKYYY/VisionEdge-Multimodal-Analytics-for-Smart-Classrooms
+https://github.com/SOLANKYYY/video-frame-sampling-and-scheduling
 
 Reviewed September 15, 2026. Original source files retained; website and reproducible export scripts are additions. The small archive.zip in the housing repository was not downloaded or used; retain it in your Git clone.

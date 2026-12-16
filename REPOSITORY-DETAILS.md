@@ -1,8 +1,8 @@
 # GitHub repository details
 
-Display name: **FrameFlow — Vision Pipeline Lab**
+Display name: **Video Frame Sampling and Scheduling**
 
-Suggested repository name: `frameflow-vision-lab`
+Repository name: `video-frame-sampling-and-scheduling`
 
 Description (paste in About):
 
@@ -18,11 +18,11 @@ In About, keep Deployments enabled. Show Releases or Packages only if you use th
 
 ## Rename after pushing
 
-In the existing GitHub repository, open Settings → General → Repository name. Enter `frameflow-vision-lab` and choose Rename. Then, inside your local Git clone:
+In the existing GitHub repository, open Settings → General → Repository name. Enter `video-frame-sampling-and-scheduling` and choose Rename. Then, inside your local Git clone:
 
 ```powershell
-git remote set-url origin https://github.com/SOLANKYYY/frameflow-vision-lab.git
-python scripts/update_repo_links.py frameflow-vision-lab
+git remote set-url origin https://github.com/SOLANKYYY/video-frame-sampling-and-scheduling.git
+python scripts/update_repo_links.py video-frame-sampling-and-scheduling
 python scripts/build_standalone.py
 git add .
 git commit -m "Update repository links after rename"

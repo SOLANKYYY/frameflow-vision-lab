@@ -1,4 +1,4 @@
-# FrameFlow: dataset and evidence
+# Frame Sampling: dataset and evidence
 
 No dataset benchmark is claimed. All timings are simulation assumptions, not measured device performance.
 
@@ -16,4 +16,4 @@ Facial expressions do not establish student engagement. This interface focuses o
 
 ## Sources
 
-- [Original repository](https://github.com/SOLANKYYY/VisionEdge-Multimodal-Analytics-for-Smart-Classrooms)
+- [Original repository](https://github.com/SOLANKYYY/video-frame-sampling-and-scheduling)
